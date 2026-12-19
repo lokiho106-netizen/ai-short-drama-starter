@@ -1,0 +1,46 @@
+# External TTS binaries & model weights (download from official links in README.md)
+tools/ming3-tts/bin/
+tools/ming3-tts/models/*.gguf
+tools/ming3-tts/models/*.bin
+tools/ming3-tts/models/*.safetensors
+*.gguf
+*.safetensors
+
+# Rendered media & large binaries (never commit)
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.wav
+*.mp3
+*.flac
+*.exe
+*.msi
+*.dmg
+*.zip
+*.7z
+*.tar.gz
+
+# System fonts (copy locally or use open-source fonts)
+*.ttf
+*.otf
+*.ttc
+
+# HyperFrames local cache & build artifacts
+.hyperframes/
+node_modules/
+
+# Prototype generated outputs
+prototypes/*/output/
+prototypes/*/*.jpg
+prototypes/*/*.png
+
+# Python / OS / IDE
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+.env
+.env.local

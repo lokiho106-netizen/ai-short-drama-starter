@@ -1,0 +1,114 @@
+<!doctype html>
+<html
+  lang="zh-CN"
+  data-composition-variables='[{"id":"accent1","type":"color","label":"Scene 1 Accent","default":"#f59e0b"},{"id":"accent2","type":"color","label":"Scene 2 Accent","default":"#22d3ee"}]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "DengXianLocal";
+        src: url("assets/fonts/Deng.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "DengXianLocal";
+        src: url("assets/fonts/Dengb.ttf") format("truetype");
+        font-weight: 700;
+        font-style: normal;
+      }
+      :root {
+        --ground: #07090f;
+        --ink: #f8fafc;
+        --muted: #94a3b8;
+        --accent1: #f59e0b;
+        --accent2: #22d3ee;
+        --font-zh: "DengXianLocal", "Noto Sans JP", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="10.8"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div
+        id="scene-01"
+        class="clip"
+        data-composition-id="scene-01"
+        data-composition-src="compositions/scene-01.html"
+        data-start="0"
+        data-duration="5.35"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1"
+      ></div>
+
+      <div
+        id="scene-02"
+        class="clip"
+        data-composition-id="scene-02"
+        data-composition-src="compositions/scene-02.html"
+        data-start="5.35"
+        data-duration="5.45"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 2"
+      ></div>
+
+      <audio
+        id="voice-line-01"
+        class="clip"
+        src="assets/voice/line_01.wav"
+        data-start="0.4"
+        data-duration="4.8"
+        data-track-index="1"
+        data-volume="1"
+      ></audio>
+
+      <audio
+        id="voice-line-02"
+        class="clip"
+        src="assets/voice/line_02.wav"
+        data-start="5.55"
+        data-duration="4.5"
+        data-track-index="1"
+        data-volume="1"
+      ></audio>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

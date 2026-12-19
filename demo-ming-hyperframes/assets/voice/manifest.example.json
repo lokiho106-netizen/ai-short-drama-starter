@@ -1,0 +1,36 @@
+{
+  "engine": "ming3_tts",
+  "model": "ming-3.0-tts-0.5b-q8_0.gguf",
+  "backend": "vulkan",
+  "sample_rate": 44100,
+  "total_duration_s": 10.05,
+  "wall_s": 12.255,
+  "lines": [
+    {
+      "id": "line_01",
+      "task": "vdes",
+      "speaker": "旁白",
+      "text": "当代码接管剪辑台，一支完整的影片，只需要一句话就能生成。",
+      "path": "assets/voice/line_01.wav",
+      "src": "assets/voice/line_01.wav",
+      "start_s": 0.4,
+      "duration_s": 4.8,
+      "end_s": 5.2,
+      "sample_rate": 44100,
+      "channels": 1
+    },
+    {
+      "id": "line_02",
+      "task": "vdes",
+      "speaker": "女主",
+      "text": "明三点零配音，加上超帧代码渲染，现在已经全链路就绪！",
+      "path": "assets/voice/line_02.wav",
+      "src": "assets/voice/line_02.wav",
+      "start_s": 5.55,
+      "duration_s": 4.5,
+      "end_s": 10.05,
+      "sample_rate": 44100,
+      "channels": 1
+    }
+  ]
+}

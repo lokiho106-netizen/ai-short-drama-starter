@@ -1,0 +1,188 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-zh);
+      color: var(--ink);
+      overflow: hidden;
+    }
+    .s1-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 22% 28%, rgba(245, 158, 11, 0.2), transparent 52%),
+        radial-gradient(circle at 82% 76%, rgba(56, 189, 248, 0.14), transparent 50%),
+        linear-gradient(135deg, #07090f 0%, #0f172a 100%);
+    }
+    .s1-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 72px 72px;
+    }
+    .s1-safe {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      top: 120px;
+      bottom: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s1-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s1-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.12);
+      font-family: var(--font-mono);
+      font-size: 28px;
+      color: #fcd34d;
+      letter-spacing: 0.04em;
+    }
+    .s1-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #f59e0b;
+    }
+    .s1-meta {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+    .s1-center {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .s1-kicker {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      color: var(--accent1);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .s1-title {
+      font-size: 108px;
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+    }
+    .s1-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      height: 68px;
+      margin-top: 8px;
+    }
+    .s1-bar {
+      width: 10px;
+      height: 68px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #fcd34d 0%, #f59e0b 100%);
+      transform-origin: bottom center;
+    }
+    .s1-sub-wrap {
+      padding: 26px 36px;
+      border-radius: 20px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .s1-speaker {
+      flex-shrink: 0;
+      padding: 8px 18px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .s1-sub-text {
+      font-size: 38px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: #f8fafc;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-01" data-width="1920" data-height="1080">
+    <div class="s1-bg"></div>
+    <div class="s1-grid"></div>
+    <div class="s1-safe">
+      <div class="s1-top">
+        <div id="s1-badge" class="s1-badge">
+          <span class="s1-dot"></span>
+          <span>MING 3.0 TTS · VULKAN GPU</span>
+        </div>
+        <div id="s1-meta" class="s1-meta">01 / NARRATOR · 44.1 KHZ</div>
+      </div>
+
+      <div class="s1-center">
+        <div id="s1-kicker" class="s1-kicker">ANTIGRAVITY × HYPERFRAMES</div>
+        <h1 id="s1-title" class="s1-title">代码接管剪辑台</h1>
+        <div id="s1-bars" class="s1-bars">
+          <div class="s1-bar s1-b1"></div>
+          <div class="s1-bar s1-b2"></div>
+          <div class="s1-bar s1-b3"></div>
+          <div class="s1-bar s1-b4"></div>
+          <div class="s1-bar s1-b5"></div>
+          <div class="s1-bar s1-b6"></div>
+          <div class="s1-bar s1-b7"></div>
+          <div class="s1-bar s1-b8"></div>
+          <div class="s1-bar s1-b9"></div>
+          <div class="s1-bar s1-b10"></div>
+        </div>
+      </div>
+
+      <div id="s1-sub" class="s1-sub-wrap">
+        <span class="s1-speaker">旁白</span>
+        <p class="s1-sub-text">当代码接管剪辑台，一支完整的影片，只需要一句话就能生成。</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s1-badge", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+    tl.fromTo("#s1-meta", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.12);
+    tl.fromTo("#s1-kicker", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.42, ease: "power3.out" }, 0.18);
+    tl.fromTo("#s1-title", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.25);
+    tl.fromTo("#s1-sub", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.4);
+
+    // Deterministic audio-reactive style waveform bars aligned to [0.4, 5.1]
+    const barPattern = [0.35, 0.78, 0.52, 0.95, 0.64, 0.88, 0.42, 0.84, 0.58, 0.72];
+    barPattern.forEach((peak, idx) => {
+      const sel = `.s1-b${idx + 1}`;
+      const base = 0.18 + (idx % 3) * 0.06;
+      tl.fromTo(sel, { scaleY: 0.14 }, { scaleY: peak, duration: 0.32, ease: "sine.inOut" }, 0.4 + idx * 0.03);
+      for (let step = 0; step < 7; step++) {
+        const t = 0.85 + step * 0.58 + (idx % 4) * 0.05;
+        const hi = Math.min(1, peak * (step % 2 === 0 ? 1.0 : 0.68));
+        tl.to(sel, { scaleY: hi, duration: 0.26, ease: "sine.inOut" }, t);
+        tl.to(sel, { scaleY: base, duration: 0.26, ease: "sine.inOut" }, t + 0.26);
+      }
+      tl.to(sel, { scaleY: 0.16, duration: 0.25, ease: "power2.out" }, 4.95);
+    });
+
+    tl.to(["#s1-title", "#s1-kicker", "#s1-sub", "#s1-badge", "#s1-meta"], { opacity: 0, y: -12, duration: 0.3, ease: "power2.in" }, 5.0);
+
+    window.__timelines["scene-01"] = tl;
+    tl.seek(0);
+  </script>
+</template>
